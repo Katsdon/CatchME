@@ -67,14 +67,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $s = pdo()->prepare('INSERT INTO transaksi (user_id, dompet_id, kategori_id, tipe, jumlah, tanggal, catatan) VALUES (?, ?, ?, ?, ?, ?, ?)');
             $s->execute([$userId, $dompetId, $kategoriId, $tipe, (int)$jumlah, $tanggal, $catatan]);
-            $newSaldo = saldoApply((int)pdo()->prepare('SELECT saldo FROM dompet WHERE id=? LIMIT 1')->execute([$dompetId])->fetchColumn(), (int)$jumlah, $tipe);
+
+            // Fix: separate execute and fetchColumn
+            $stmtDompet = pdo()->prepare('SELECT saldo FROM dompet WHERE id = ? LIMIT 1');
+            $stmtDompet->execute([$dompetId]);
+            $currentSaldo = (int)$stmtDompet->fetchColumn();
+
+            $newSaldo = saldoApply($currentSaldo, (int)$jumlah, $tipe);
             pdo()->prepare('UPDATE dompet SET saldo = ? WHERE id = ? AND user_id = ?')
                 ->execute([$newSaldo, $dompetId, $userId]);
             pdo()->commit();
             $success = 'Transaksi berhasil disimpan.';
         } catch (Throwable $e) {
             pdo()->rollBack();
-            $errors[] = 'Gagal menyimpan transaksi.';
+            $errors[] = 'Gagal menyimpan transaksi: ' . $e->getMessage();
         }
     }
 }

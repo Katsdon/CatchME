@@ -1,5 +1,5 @@
 <?php
-// dashboard/index.php — High-end financial dashboard
+// dashboard/index.php — Halaman utama ringkasan keuangan
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config.php';
@@ -39,14 +39,15 @@ include __DIR__ . '/../includes/header.php';
 ?>
 <div class="container-fluid px-0">
     <?php include __DIR__ . '/../includes/flash.php'; ?>
+
     <!-- Header banner -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h1 class="h4 fw-bold mb-1">01 / Financial Position & Ledger</h1>
-            <p class="text-muted small mb-0">Overview of all vaults, liquidity flows, and categorised allocations.</p>
+            <h1 class="h4 fw-bold mb-1">Ringkasan Keuangan</h1>
+            <p class="text-muted small mb-0">Pantau total saldo, arus kas, dan daftar transaksi terbaru Anda.</p>
         </div>
         <div>
-            <a href="<?= BASE_URL ?>/transaksi/index.php" class="btn btn-primary btn-sm">+ New Entry</a>
+            <a href="<?= BASE_URL ?>/transaksi/index.php" class="btn btn-primary btn-sm">+ Catat Transaksi</a>
         </div>
     </div>
 
@@ -54,37 +55,37 @@ include __DIR__ . '/../includes/header.php';
     <div class="row g-3 mb-4">
         <div class="col-md-4">
             <div class="card p-3 h-100">
-                <span class="text-xs text-muted font-mono mb-2 d-block">01.1 / NET BALANCE [IDR]</span>
+                <span class="text-xs text-muted font-mono mb-2 d-block">TOTAL SALDO</span>
                 <div class="h3 fw-bold font-mono text-stone-900 mb-1"><?= formatRupiah($saldo) ?></div>
-                <span class="text-xs text-emerald-600 font-mono">LIQUIDITY SECURE</span>
+                <span class="text-xs text-emerald-600 font-mono">LIKUIDITAS AMAN</span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card p-3 h-100">
-                <span class="text-xs text-muted font-mono mb-2 d-block">01.2 / TOTAL INFLOWS</span>
+                <span class="text-xs text-muted font-mono mb-2 d-block">TOTAL PEMASUKAN</span>
                 <div class="h3 fw-bold font-mono text-emerald-700 mb-1"><?= formatRupiah($totalMasuk) ?></div>
-                <span class="text-xs text-stone-500 font-mono">ALL-TIME REVENUE</span>
+                <span class="text-xs text-stone-500 font-mono"> KESELURUHAN</span>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card p-3 h-100">
-                <span class="text-xs text-muted font-mono mb-2 d-block">01.3 / TOTAL OUTFLOWS</span>
+                <span class="text-xs text-muted font-mono mb-2 d-block">TOTAL PENGELUARAN</span>
                 <div class="h3 fw-bold font-mono text-red-600 mb-1"><?= formatRupiah($totalKeluar) ?></div>
-                <span class="text-xs text-stone-500 font-mono">ALL-TIME EXPENDITURE</span>
+                <span class="text-xs text-stone-500 font-mono"> KESELURUHAN</span>
             </div>
         </div>
     </div>
 
-    <!-- Chart & Vaults Row -->
+    <!-- Chart & Dompet Row -->
     <div class="row g-3 mb-4">
         <div class="col-lg-7">
             <div class="card p-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="card-title h6 fw-bold mb-0">02 / INFLOWS VS OUTFLOWS PROPORTION</h5>
-                    <span class="font-mono text-xs text-muted">ALL DOMPETS</span>
+                    <h5 class="card-title h6 fw-bold mb-0">Proporsi Pemasukan & Pengeluaran</h5>
+                    <span class="font-mono text-xs text-muted">SEMUA DOMPET</span>
                 </div>
                 <?php if ($totalMasuk === 0 && $totalKeluar === 0): ?>
-                    <div class="text-muted text-center py-5 font-mono text-sm">NO TRANSACTIONS RECORDED YET.</div>
+                    <div class="text-muted text-center py-5 font-mono text-sm">BELUM ADA TRANSAKSI TERCATAT.</div>
                 <?php else: ?>
                     <div style="max-height: 260px; display: flex; justify-content: center;">
                         <canvas id="donutChart"></canvas>
@@ -94,9 +95,9 @@ include __DIR__ . '/../includes/header.php';
         </div>
         <div class="col-lg-5">
             <div class="card p-4 h-100">
-                <h5 class="card-title h6 fw-bold mb-3">03 / VAULT BALANCES (DOMPET)</h5>
+                <h5 class="card-title h6 fw-bold mb-3">Saldo Dompet</h5>
                 <?php if (empty($dompetSaldoList)): ?>
-                    <div class="text-muted font-mono text-sm">NO VAULTS INITIALIZED.</div>
+                    <div class="text-muted font-mono text-sm">BELUM ADA DOMPET.</div>
                 <?php else: ?>
                     <div class="space-y-3">
                         <?php foreach ($dompetSaldoList as $dp): ?>
@@ -108,30 +109,30 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                 <?php endif; ?>
                 <div class="mt-3 pt-2">
-                    <a href="<?= BASE_URL ?>/dompet/index.php" class="text-xs text-stone-600 hover:text-stone-950 font-mono text-decoration-none">Manage Vaults →</a>
+                    <a href="<?= BASE_URL ?>/dompet/index.php" class="text-xs text-stone-600 hover:text-stone-950 font-mono text-decoration-none">Kelola Dompet →</a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Recent Entries Table -->
+    <!-- Transaksi Terbaru Table -->
     <div class="card p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
-            <h5 class="card-title h6 fw-bold mb-0">04 / RECENT ENTRIES [LEDGER]</h5>
-            <a href="<?= BASE_URL ?>/transaksi/index.php" class="text-xs text-stone-600 hover:text-stone-950 font-mono text-decoration-none">View All →</a>
+            <h5 class="card-title h6 fw-bold mb-0">Transaksi Terbaru</h5>
+            <a href="<?= BASE_URL ?>/transaksi/index.php" class="text-xs text-stone-600 hover:text-stone-950 font-mono text-decoration-none">Lihat Semua →</a>
         </div>
         <?php if (empty($transaksiTerbaru)): ?>
-            <div class="text-muted font-mono text-sm py-3">No recent entries found.</div>
+            <div class="text-muted font-mono text-sm py-3">Belum ada transaksi terbaru.</div>
         <?php else: ?>
             <div class="table-responsive">
                 <table class="table table-borderless align-middle mb-0">
                     <thead>
                         <tr class="text-xs text-muted font-mono border-bottom">
-                            <th>DATE</th>
-                            <th>VAULT</th>
-                            <th>CATEGORY</th>
-                            <th>TYPE</th>
-                            <th class="text-end">AMOUNT</th>
+                            <th>TANGGAL</th>
+                            <th>DOMPET</th>
+                            <th>KATEGORI</th>
+                            <th>TIPE</th>
+                            <th class="text-end">JUMLAH</th>
                         </tr>
                     </thead>
                     <tbody class="font-mono text-sm">

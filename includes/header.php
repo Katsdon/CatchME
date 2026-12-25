@@ -1,5 +1,6 @@
 <?php
 $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
+$scriptName = $_SERVER['SCRIPT_NAME'];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -27,37 +28,149 @@ $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
             --text-muted: #78716c;
             --accent-green: #059669;
             --accent-red: #dc2626;
-            --accent-blue: #2563eb;
-            --shadow-soft: 0 4px 16px -2px rgba(28,25,23,0.05), 0 2px 4px -2px rgba(28,25,23,0.04);
-            --shadow-hover: 0 10px 25px -5px rgba(28,25,23,0.08), 0 8px 10px -6px rgba(28,25,23,0.04);
+            --shadow-soft: 0 4px 20px -2px rgba(28,25,23,0.06), 0 2px 6px -2px rgba(28,25,23,0.04);
+            --shadow-hover: 0 12px 30px -6px rgba(28,25,23,0.1), 0 8px 12px -6px rgba(28,25,23,0.05);
+        }
+        html {
+            scroll-behavior: smooth;
         }
         body {
             background-color: var(--bg-parchment);
             color: var(--text-main);
             font-family: 'Plus Jakarta Sans', sans-serif;
             letter-spacing: -0.01em;
+            padding-bottom: 5rem;
         }
         code, pre, .font-mono {
             font-family: 'JetBrains Mono', monospace;
         }
-        /* Top terminal bar */
-        .terminal-nav {
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-hairline);
-            padding: 0.75rem 1.5rem;
+        .form-select, .form-control {
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            border-color: var(--border-hairline);
+            border-radius: 10px;
         }
-        .brand-title {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+        .form-select:focus, .form-control:focus {
+            border-color: var(--text-main);
+            box-shadow: 0 0 0 3px rgba(28,25,23,0.08);
+        }
+        /* Floating Pill Navbar (Desktop) with Auto-Shrink */
+        .floating-pill-nav {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1080;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-hairline);
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .floating-pill-nav.shrunk {
+            padding: 0.35rem 0.85rem;
+            background: rgba(28, 25, 23, 0.92);
+            color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+        }
+        .floating-pill-nav.shrunk .nav-links-wrap {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+        .floating-pill-nav:hover .nav-links-wrap,
+        .floating-pill-nav:not(.shrunk) .nav-links-wrap {
+            max-width: 600px;
+            opacity: 1;
+            transition: all 0.4s ease;
+        }
+        .pill-brand {
             font-weight: 700;
-            letter-spacing: 0.05em;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            text-decoration: none;
             color: var(--text-main);
-            font-size: 1.1rem;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.2s ease;
         }
+        .floating-pill-nav.shrunk .pill-brand {
+            color: #ffffff;
+        }
+        .pill-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .pill-link:hover {
+            color: var(--text-main);
+            background: rgba(28, 25, 23, 0.05);
+        }
+        .pill-link.active {
+            background: var(--text-main);
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+
+        /* Mobile Bottom Tab Bar */
+        .mobile-bottom-dock {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            z-index: 1080;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-hairline);
+            border-radius: 24px;
+            padding: 0.5rem 0.75rem;
+            box-shadow: 0 10px 30px rgba(28,25,23,0.12);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        .mobile-tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.3rem 0.5rem;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        .mobile-tab-item.active {
+            color: var(--text-main);
+            background: rgba(28, 25, 23, 0.08);
+            font-weight: 700;
+        }
+        .mobile-tab-item span {
+            margin-top: 2px;
+        }
+
         /* Soft 3D Tactile Cards */
         .card, .terminal-card {
             background: var(--surface-card);
             border: 1px solid var(--border-hairline);
-            border-radius: 12px;
+            border-radius: 14px;
             box-shadow: var(--shadow-soft);
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -65,36 +178,10 @@ $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
             box-shadow: var(--shadow-hover);
             transform: translateY(-2px);
         }
-        /* Sidebar styling */
-        .sidebar {
-            width: 280px;
-            background: #ffffff;
-            border-right: 1px solid var(--border-hairline);
-            min-height: calc(100vh - 61px);
-        }
-        .sidebar .nav-link {
-            color: var(--text-muted);
-            font-weight: 500;
-            border-radius: 8px;
-            padding: 0.65rem 1rem;
-            margin-bottom: 0.25rem;
-            transition: all 0.2s ease;
-        }
-        .sidebar .nav-link:hover {
-            color: var(--text-main);
-            background: var(--bg-parchment);
-        }
-        .sidebar .nav-link.active {
-            color: #ffffff !important;
-            background: var(--text-main);
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(28,25,23,0.15);
-        }
-        /* Tactile buttons */
         .btn-primary {
             background: var(--text-main);
             border: 1px solid var(--text-main);
-            border-radius: 8px;
+            border-radius: 10px;
             font-weight: 600;
             transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
@@ -104,58 +191,68 @@ $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(28,25,23,0.15);
         }
-        .btn-outline-secondary {
-            border-color: var(--border-hairline);
-            color: var(--text-main);
-            border-radius: 8px;
-            font-weight: 500;
-        }
-        .btn-outline-secondary:hover {
-            background: var(--bg-parchment);
-            border-color: var(--text-muted);
-            color: var(--text-main);
-        }
-        @media (max-width: 767.98px) {
-            .sidebar {
-                position: fixed;
-                top: 0; left: 0; bottom: 0;
-                width: 280px;
-                transform: translateX(-100%);
-                transition: transform 0.25s ease;
-                z-index: 1050;
-                background: #ffffff;
-                box-shadow: 10px 0 30px rgba(0,0,0,0.1);
-            }
-            .sidebar.open { transform: translateX(0); }
-        }
     </style>
 </head>
 <body>
 
-<header class="terminal-nav d-flex justify-content-between align-items-center">
-    <div class="d-flex align-items-center gap-3">
-        <span class="brand-title">✦ CATCH • ME</span>
-        <span class="text-muted small font-mono d-none d-md-inline">SYSTEM / ACTIVE — <?= date('Y.m.d') ?> — <?= $isAuth ? 'AUTHENTICATION' : h($_SESSION['nama'] ?? 'FINANCIAL VAULT') ?></span>
+<?php if (!$isAuth): ?>
+<!-- Floating Pill Navbar (Desktop) -->
+<nav class="floating-pill-nav d-none d-lg-flex" id="floatingNav">
+    <a href="<?= BASE_URL ?>/dashboard/index.php" class="pill-brand">
+        <span>✦</span> CATCHME
+    </a>
+    <div class="nav-links-wrap d-flex align-items-center gap-1">
+        <a href="<?= BASE_URL ?>/dashboard/index.php" class="pill-link <?= strpos($scriptName, 'dashboard') !== false ? 'active' : '' ?>">Dashboard</a>
+        <a href="<?= BASE_URL ?>/transaksi/index.php" class="pill-link <?= strpos($scriptName, 'transaksi') !== false ? 'active' : '' ?>">Transaksi</a>
+        <a href="<?= BASE_URL ?>/kategori/index.php" class="pill-link <?= strpos($scriptName, 'kategori') !== false ? 'active' : '' ?>">Kategori</a>
+        <a href="<?= BASE_URL ?>/dompet/index.php" class="pill-link <?= strpos($scriptName, 'dompet') !== false ? 'active' : '' ?>">Dompet</a>
+        <a href="<?= BASE_URL ?>/profil/index.php" class="pill-link <?= strpos($scriptName, 'profil') !== false ? 'active' : '' ?>">Profil</a>
+        <a href="<?= BASE_URL ?>/auth/logout.php" class="pill-link text-danger">Keluar</a>
     </div>
-    <div class="d-flex align-items-center gap-2">
-        <span class="badge bg-emerald-100 text-emerald-800 font-mono text-xs px-2 py-1 rounded-full border border-emerald-200">AUTO-SYNC [ON]</span>
-        <?php if (!$isAuth): ?>
-        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="document.getElementById('mobileSidebar').classList.toggle('open')">☰ Menu</button>
-        <?php endif; ?>
-    </div>
-</header>
+</nav>
 
-<?php if ($isAuth): ?>
-<main class="container py-5">
-<?php else: ?>
-<div class="row g-0">
-    <aside class="sidebar p-3 d-none d-lg-block">
-        <?php include __DIR__ . '/sidebar.php'; ?>
-    </aside>
-    <!-- mobile drawer helper -->
-    <div class="sidebar d-lg-none position-fixed top-0 start-0 bottom-0 p-3 shadow-lg" id="mobileSidebar" style="z-index: 1060; transform: translateX(-100%); transition: transform 0.25s ease;">
-        <?php include __DIR__ . '/sidebar.php'; ?>
-    </div>
-
-    <main class="col p-4" style="min-height: calc(100vh - 61px);">
+<!-- Mobile Bottom Tab Bar -->
+<nav class="mobile-bottom-dock d-lg-none">
+    <a href="<?= BASE_URL ?>/dashboard/index.php" class="mobile-tab-item <?= strpos($scriptName, 'dashboard') !== false ? 'active' : '' ?>">
+        📊 <span>Dashboard</span>
+    </a>
+    <a href="<?= BASE_URL ?>/transaksi/index.php" class="mobile-tab-item <?= strpos($scriptName, 'transaksi') !== false ? 'active' : '' ?>">
+        💸 <span>Transaksi</span>
+    </a>
+    <a href="<?= BASE_URL ?>/kategori/index.php" class="mobile-tab-item <?= strpos($scriptName, 'kategori') !== false ? 'active' : '' ?>">
+        🗂️ <span>Kategori</span>
+    </a>
+    <a href="<?= BASE_URL ?>/dompet/index.php" class="mobile-tab-item <?= strpos($scriptName, 'dompet') !== false ? 'active' : '' ?>">
+        💳 <span>Dompet</span>
+    </a>
+    <a href="<?= BASE_URL ?>/profil/index.php" class="mobile-tab-item <?= strpos($scriptName, 'profil') !== false ? 'active' : '' ?>">
+        ⚙️ <span>Profil</span>
+    </a>
+</nav>
 <?php endif; ?>
+
+<main class="container py-5 mt-3" style="max-width: 1200px;">
+    <?php if ($isAuth): ?>
+        <div class="text-center mb-4">
+            <span class="brand-title h4">✦ CATCH • ME FINANCIAL TERMINAL</span>
+        </div>
+    <?php endif; ?>
+
+<script>
+// Floating Pill Navbar: Auto-shrink on scroll, expand on hover or scroll to top
+const nav = document.getElementById('floatingNav');
+
+if (nav) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+            nav.classList.add('shrunk');
+        } else {
+            nav.classList.remove('shrunk');
+        }
+    });
+
+    nav.addEventListener('mouseenter', () => {
+        nav.classList.remove('shrunk');
+    });
+}
+</script>

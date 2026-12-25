@@ -135,7 +135,7 @@ if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'index.php') {
                                     <input type="hidden" name="action" value="update">
                                     <input type="hidden" name="id" value="<?= (int)$k['id'] ?>">
                                     <input type="text" name="nama" value="<?= h($k['nama']) ?>" class="form-control form-control-sm d-inline-block" style="width:130px">
-                                    <select name="tipe" class="form-select form-select-sm d-inline-block" style="width:110px">
+                                    <select name="tipe" class="form-select form-select-sm d-inline-block" style="width:150px">
                                         <option value="pemasukan" <?= $k['tipe'] === 'pemasukan' ? 'selected' : '' ?>>Pemasukan</option>
                                         <option value="pengeluaran" <?= $k['tipe'] === 'pengeluaran' ? 'selected' : '' ?>>Pengeluaran</option>
                                     </select>
