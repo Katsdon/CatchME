@@ -1,0 +1,18 @@
+# Folder / berkas yang bukan bagian dari fungsi web (tidak di-track)
+.superpowers/
+docs/
+*.md
+!design.md
+
+# Environment & dependencies
+vendor/
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+storage/logs/*.log
