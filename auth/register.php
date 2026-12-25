@@ -59,10 +59,6 @@ function register(array $data): array
         return ['ok' => false, 'errors' => ['Gagal mendaftar. Coba lagi.']];
     }
 
-    $_SESSION['user_id'] = $userId;
-    $_SESSION['nama'] = $nama;
-    $_SESSION['email'] = $email;
-
     return ['ok' => true];
 }
 
@@ -75,7 +71,8 @@ if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'register.php') {
         }
         $result = register($_POST);
         if ($result['ok']) {
-            header('Location: ' . BASE_URL . '/dashboard/index.php');
+            flashSet('success', 'Pendaftaran berhasil. Silakan masuk.');
+            header('Location: ' . BASE_URL . '/auth/login.php');
             exit;
         }
         foreach ($result['errors'] as $err) {
@@ -85,36 +82,30 @@ if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'register.php') {
         exit;
     }
     include __DIR__ . '/../includes/header.php';
-    include __DIR__ . '/../includes/sidebar.php';
     ?>
-<main class="container py-4">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-sm-10">
-            <div class="card">
-                <div class="card-body">
-                    <h2>Daftar</h2>
-                    <?php include __DIR__ . '/../includes/flash.php'; ?>
-                    <form method="POST" action="">
-                        <?php include __DIR__ . '/../includes/csrf-field.php'; ?>
-                        <div class="mb-3">
-                            <label class="form-label">Nama</label>
-                            <input type="text" name="nama" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" name="email" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Daftar</button>
-                    </form>
-                    <p class="mt-3 text-center">Sudah punya akun? <a href="login.php">Masuk</a></p>
-                </div>
+        <div class="col-md-5 col-sm-10">
+            <div class="card p-4">
+                <h2 class="h5 fw-bold mb-3">02 / Pendaftaran Akun</h2>
+                <form method="POST" action="">
+                    <?php include __DIR__ . '/../includes/csrf-field.php'; ?>
+                    <div class="mb-3">
+                        <label class="form-label text-xs font-mono text-muted">NAMA LENGKAP</label>
+                        <input type="text" name="nama" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-xs font-mono text-muted">EMAIL</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-xs font-mono text-muted">PASSWORD (MIN. 6 KARAKTER)</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Daftar</button>
+                </form>
+                <p class="text-center text-sm text-muted mb-0">Sudah punya akun? <a href="login.php" class="text-stone-900 fw-semibold text-decoration-none">Masuk →</a></p>
             </div>
         </div>
     </div>
-</main>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 <?php return; }

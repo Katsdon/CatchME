@@ -54,34 +54,28 @@ if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'login.php') {
         header('Location: ' . BASE_URL . '/auth/login.php');
         exit;
     }
-    // GET: show form (minimal inline HTML; shared layout comes in Task 3)
+    // GET: show form
     include __DIR__ . '/../includes/header.php';
-    include __DIR__ . '/../includes/sidebar.php';
     ?>
-<main class="container py-4">
     <div class="row justify-content-center">
-        <div class="col-md-6 col-sm-10">
-            <div class="card">
-                <div class="card-body">
-                    <h2>Masuk</h2>
-                    <?php include __DIR__ . '/../includes/flash.php'; ?>
-                    <form method="POST" action="">
-                        <?php include __DIR__ . '/../includes/csrf-field.php'; ?>
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" name="email" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Masuk</button>
-                    </form>
-                    <p class="mt-3 text-center">Belum punya akun? <a href="register.php">Daftar</a></p>
-                </div>
+        <div class="col-md-5 col-sm-10">
+            <div class="card p-4">
+                <h2 class="h5 fw-bold mb-3">01 / Masuk Terminal</h2>
+                <form method="POST" action="">
+                    <?php include __DIR__ . '/../includes/csrf-field.php'; ?>
+                    <div class="mb-3">
+                        <label class="form-label text-xs font-mono text-muted">EMAIL</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-xs font-mono text-muted">PASSWORD</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Masuk</button>
+                </form>
+                <p class="text-center text-sm text-muted mb-0">Belum punya akun? <a href="register.php" class="text-stone-900 fw-semibold text-decoration-none">Daftar →</a></p>
             </div>
         </div>
     </div>
-</main>
     <?php include __DIR__ . '/../includes/footer.php'; ?>
 <?php return; }

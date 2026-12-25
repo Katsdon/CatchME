@@ -1,3 +1,6 @@
+<?php
+$isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -132,14 +135,22 @@
 <header class="terminal-nav d-flex justify-content-between align-items-center">
     <div class="d-flex align-items-center gap-3">
         <span class="brand-title">✦ CATCH • ME</span>
-        <span class="text-muted small font-mono d-none d-md-inline">SYSTEM / ACTIVE — <?= date('Y.m.d') ?> — <?= h($_SESSION['nama'] ?? 'FINANCIAL VAULT') ?></span>
+        <span class="text-muted small font-mono d-none d-md-inline">SYSTEM / ACTIVE — <?= date('Y.m.d') ?> — <?= $isAuth ? 'AUTHENTICATION' : h($_SESSION['nama'] ?? 'FINANCIAL VAULT') ?></span>
     </div>
     <div class="d-flex align-items-center gap-2">
         <span class="badge bg-emerald-100 text-emerald-800 font-mono text-xs px-2 py-1 rounded-full border border-emerald-200">AUTO-SYNC [ON]</span>
+        <?php if (!$isAuth): ?>
         <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" onclick="document.getElementById('mobileSidebar').classList.toggle('open')">☰ Menu</button>
+        <?php endif; ?>
     </div>
 </header>
 
+<?php if ($isAuth): ?>
+<main class="container py-5">
+    <?php if (isset($_SESSION['flash']) && !empty($_SESSION['flash'])): ?>
+        <?php include __DIR__ . '/flash.php'; ?>
+    <?php endif; ?>
+<?php else: ?>
 <div class="row g-0">
     <aside class="sidebar p-3 d-none d-lg-block">
         <?php include __DIR__ . '/sidebar.php'; ?>
@@ -153,3 +164,4 @@
         <?php if (isset($_SESSION['flash']) && !empty($_SESSION['flash'])): ?>
             <?php include __DIR__ . '/flash.php'; ?>
         <?php endif; ?>
+<?php endif; ?>
