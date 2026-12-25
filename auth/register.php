@@ -86,6 +86,7 @@ if (basename($_SERVER['SCRIPT_NAME'] ?? '') === 'register.php') {
     <div class="row justify-content-center">
         <div class="col-md-5 col-sm-10">
             <div class="card p-4">
+                <?php include __DIR__ . '/../includes/flash.php'; ?>
                 <h2 class="h5 fw-bold mb-3">02 / Pendaftaran Akun</h2>
                 <form method="POST" action="">
                     <?php include __DIR__ . '/../includes/csrf-field.php'; ?>

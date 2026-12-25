@@ -38,6 +38,7 @@ $transaksiTerbaru = $s->fetchAll();
 include __DIR__ . '/../includes/header.php';
 ?>
 <div class="container-fluid px-0">
+    <?php include __DIR__ . '/../includes/flash.php'; ?>
     <!-- Header banner -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>

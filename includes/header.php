@@ -147,9 +147,6 @@ $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
 
 <?php if ($isAuth): ?>
 <main class="container py-5">
-    <?php if (isset($_SESSION['flash']) && !empty($_SESSION['flash'])): ?>
-        <?php include __DIR__ . '/flash.php'; ?>
-    <?php endif; ?>
 <?php else: ?>
 <div class="row g-0">
     <aside class="sidebar p-3 d-none d-lg-block">
@@ -161,7 +158,4 @@ $isAuth = strpos($_SERVER['SCRIPT_NAME'], 'auth') !== false;
     </div>
 
     <main class="col p-4" style="min-height: calc(100vh - 61px);">
-        <?php if (isset($_SESSION['flash']) && !empty($_SESSION['flash'])): ?>
-            <?php include __DIR__ . '/flash.php'; ?>
-        <?php endif; ?>
 <?php endif; ?>
